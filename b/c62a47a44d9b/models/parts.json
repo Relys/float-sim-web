@@ -1,0 +1,350 @@
+{
+ "parts": {
+  "axle-blocks": {
+   "tris": 1598,
+   "min": [
+    -0.0345,
+    -0.0277,
+    -0.1027
+   ],
+   "max": [
+    0.0355,
+    0.0273,
+    0.1027
+   ],
+   "print": 1120000
+  },
+  "axle-clamps": {
+   "tris": 1199,
+   "min": [
+    -0.0185,
+    -0.0277,
+    -0.1027
+   ],
+   "max": [
+    0.0293,
+    0.0273,
+    0.1027
+   ],
+   "print": 1120000
+  },
+  "hub-finned": {
+   "tris": 2998,
+   "min": [
+    -0.0715,
+    -0.0715,
+    -0.0778
+   ],
+   "max": [
+    0.0718,
+    0.0715,
+    0.0778
+   ],
+   "print": 675082
+  },
+  "hub-motor": {
+   "tris": 15999,
+   "min": [
+    -0.0831,
+    -0.0831,
+    -0.0864
+   ],
+   "max": [
+    0.0831,
+    0.0831,
+    0.0864
+   ],
+   "print": 1410720
+  },
+  "hub-motor-open": {
+   "tris": 15999,
+   "min": [
+    -0.0831,
+    -0.0831,
+    -0.0864
+   ],
+   "max": [
+    0.0831,
+    0.0831,
+    0.0864
+   ],
+   "print": 1410720
+  },
+  "mushies-front": {
+   "tris": 3598,
+   "min": [
+    0.1472,
+    0.0274,
+    -0.1264
+   ],
+   "max": [
+    0.3807,
+    0.0456,
+    0.1263
+   ],
+   "print": 967377,
+   "foot": 0.0351
+  },
+  "mushies-rear": {
+   "tris": 3600,
+   "min": [
+    -0.3807,
+    0.0275,
+    -0.1263
+   ],
+   "max": [
+    -0.1472,
+    0.0456,
+    0.1264
+   ],
+   "print": 967377,
+   "foot": 0.0351
+  },
+  "pad-rear-textured": {
+   "tris": 3600,
+   "min": [
+    -0.3815,
+    0.0268,
+    -0.1264
+   ],
+   "max": [
+    -0.1476,
+    0.0449,
+    0.1263
+   ],
+   "print": 999445,
+   "foot": 0.0418
+  },
+  "pad-wide": {
+   "tris": 3522,
+   "min": [
+    0.1473,
+    0.0274,
+    -0.1217
+   ],
+   "max": [
+    0.3808,
+    0.0448,
+    0.1217
+   ],
+   "print": 1415749,
+   "foot": 0.0391
+  },
+  "xr-boxes": {
+   "tris": 4496,
+   "min": [
+    -0.3457,
+    -0.012,
+    -0.1158
+   ],
+   "max": [
+    0.3457,
+    0.0275,
+    0.1159
+   ],
+   "print": 960336
+  },
+  "xr-bumper-front": {
+   "tris": 4200,
+   "min": [
+    -0.3775,
+    -0.0188,
+    -0.1206
+   ],
+   "max": [
+    -0.1282,
+    0.0312,
+    0.1206
+   ],
+   "print": 960081
+  },
+  "xr-bumper-rear": {
+   "tris": 4198,
+   "min": [
+    0.1282,
+    -0.0188,
+    -0.1206
+   ],
+   "max": [
+    0.3774,
+    0.0312,
+    0.1206
+   ],
+   "print": 960081
+  },
+  "xr-fender": {
+   "tris": 4198,
+   "min": [
+    -0.1555,
+    0.0274,
+    -0.1199
+   ],
+   "max": [
+    0.1555,
+    0.1616,
+    0.1199
+   ],
+   "print": 960339
+  },
+  "xr-grip-front": {
+   "tris": 788,
+   "min": [
+    0.16,
+    0.0456,
+    -0.115
+   ],
+   "max": [
+    0.377,
+    0.0466,
+    0.115
+   ],
+   "print": 537114,
+   "foot": 0.0466
+  },
+  "xr-grip-rear": {
+   "tris": 788,
+   "min": [
+    -0.377,
+    0.0456,
+    -0.115
+   ],
+   "max": [
+    -0.16,
+    0.0466,
+    0.115
+   ],
+   "print": 537114,
+   "foot": 0.0466
+  },
+  "xr-lids": {
+   "tris": 1181,
+   "min": [
+    -0.3452,
+    0.0213,
+    -0.116
+   ],
+   "max": [
+    0.3452,
+    0.0275,
+    0.116
+   ],
+   "print": 960093
+  },
+  "xr-pad-front": {
+   "tris": 788,
+   "min": [
+    0.16,
+    0.0275,
+    -0.115
+   ],
+   "max": [
+    0.377,
+    0.0456,
+    0.115
+   ],
+   "print": 537114
+  },
+  "xr-pad-rear": {
+   "tris": 788,
+   "min": [
+    -0.377,
+    0.0275,
+    -0.115
+   ],
+   "max": [
+    -0.16,
+    0.0456,
+    0.115
+   ],
+   "print": 537114
+  },
+  "xr-rails": {
+   "tris": 5200,
+   "min": [
+    -0.3445,
+    -0.0108,
+    -0.1206
+   ],
+   "max": [
+    0.3445,
+    0.0275,
+    0.1206
+   ],
+   "print": 957776
+  }
+ },
+ "credits": {
+  "537114": {
+   "name": "+XR griptape",
+   "author": "Luke",
+   "licence": "CC0",
+   "url": "https://www.printables.com/model/537114"
+  },
+  "675082": {
+   "name": "Superflux Motor Plates for Funwheel",
+   "author": "huff_designs",
+   "licence": "CC0",
+   "url": "https://www.printables.com/model/675082"
+  },
+  "957776": {
+   "name": "Rails XR",
+   "author": "owShredder1988",
+   "licence": "CC0",
+   "url": "https://www.printables.com/model/957776"
+  },
+  "960081": {
+   "name": "Bumpers XR",
+   "author": "owShredder1988",
+   "licence": "CC0",
+   "url": "https://www.printables.com/model/960081"
+  },
+  "960093": {
+   "name": "Battery lid XR",
+   "author": "owShredder1988",
+   "licence": "CC0",
+   "url": "https://www.printables.com/model/960093"
+  },
+  "960336": {
+   "name": "Standard Battery box XR",
+   "author": "owShredder1988",
+   "licence": "CC0",
+   "url": "https://www.printables.com/model/960336"
+  },
+  "960339": {
+   "name": "Original Fender XR and Plus",
+   "author": "owShredder1988",
+   "licence": "CC0",
+   "url": "https://www.printables.com/model/960339"
+  },
+  "967377": {
+   "name": "Mushies Footpads for XR - VOW systems",
+   "author": "owShredder1988",
+   "licence": "CC0",
+   "url": "https://www.printables.com/model/967377"
+  },
+  "999445": {
+   "name": "XR Textured Rear Footpad",
+   "author": "heyride",
+   "licence": "CC-BY",
+   "url": "https://www.printables.com/model/999445"
+  },
+  "1120000": {
+   "name": "(SuperFlux or HyperCore) to XR Rails Clamping Axle Blocks",
+   "author": "JaredIsCoding",
+   "licence": "CC-BY",
+   "url": "https://www.printables.com/model/1120000"
+  },
+  "1410720": {
+   "name": "Fungineers Superflux Motor Model",
+   "author": "JaredIsCoding",
+   "licence": "CC0",
+   "url": "https://www.printables.com/model/1410720"
+  },
+  "1415749": {
+   "name": "Ghetto Wide XR Footpad",
+   "author": "Steven Kelso",
+   "licence": "CC-BY",
+   "url": "https://www.printables.com/model/1415749"
+  }
+ }
+}
