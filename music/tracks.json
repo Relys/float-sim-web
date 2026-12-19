@@ -1,0 +1,27 @@
+{
+  "theme": {
+    "file": "rewheel-theme.mp3",
+    "title": "ReWheel",
+    "artist": "helicitymusic"
+  },
+  "artists": {
+    "helicitymusic": {
+      "logo": "helicity.png",
+      "links": [
+        {
+          "url": "https://www.instagram.com/helicitymusic/"
+        },
+        {
+          "url": "https://soundcloud.com/helicitymusic"
+        }
+      ]
+    }
+  },
+  "tracks": [
+    {
+      "file": "rewheel-in-game.mp3",
+      "title": "ReWheel In Game",
+      "artist": "helicitymusic"
+    }
+  ]
+}
