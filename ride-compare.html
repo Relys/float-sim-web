@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; media-src blob:">
+<title>Ride comparison · ReWheel</title>
+<style>
+*{box-sizing:border-box}body{color-scheme:dark;margin:0;background:#101315;color:#f3f3ee;font:15px/1.45 system-ui,sans-serif;--line:#343b40;--muted:#aab4bb;--cyan:#66dfd1;--orange:#ffa36b}
+main{max-width:1280px;margin:auto;padding:24px clamp(14px,4vw,48px)}
+header, .between{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-size:20px;letter-spacing:-1px;font-weight:950;font-style:italic} .brand b,.real{color:var(--orange)} .sim{color:var(--cyan)}
+p,small,.quiet{color:var(--muted);margin:6px 0;font-size:14px}
+h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.3px;margin:24px 0 0}h2{font-size:17px;margin:0 0 12px;letter-spacing:-.3px}
+section,details{background:#191e21;border:1px solid var(--line);padding:18px;border-radius:12px;margin:16px 0}
+.grid,.files,.pair{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr))}
+.pair{grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr))}.pair section{min-width:0;margin:0}
+label{display:grid;align-content:start;gap:5px;font-size:14px;font-weight:600}
+select,input,button,::file-selector-button{font:inherit;color:inherit;background:#101416;border:1px solid #42494e;border-radius:7px;padding:9px;min-width:0;max-width:100%}
+input[type=file]{font-size:13px;width:100%;padding:6px;color:var(--muted)}
+button,::file-selector-button,summary{cursor:pointer;font-weight:700}button,::file-selector-button{background:#30383b;color:#fff}button:hover,::file-selector-button:hover{background:#485359}
+button:disabled{opacity:.42;cursor:default}button.primary{background:var(--orange);border-color:transparent;color:#191411;padding-inline:20px}
+#mapping{display:grid;gap:8px 20px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));margin:16px 0}
+.channel{display:grid;grid-template-columns:minmax(95px,1fr) 2fr 1fr;align-items:center;gap:6px;font-size:13px}
+#status,#warnings{color:#ffba89}#status:empty,#warnings:empty,[hidden]{display:none!important}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 4px;border-bottom:1px solid var(--line)}th{text-align:right;color:var(--muted);font-size:12px}
+td:first-child,th:first-child{text-align:left}tr:last-child td{border-bottom:none}
+video{display:block;width:100%;max-height:42vh;background:black;border-radius:7px;margin:12px auto}
+#plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(425px,100%),1fr));gap:14px;margin-top:15px}
+article{border-top:1px solid var(--line);padding-top:12px}canvas{display:block;width:100%;height:158px;cursor:crosshair}
+#map{position:relative}#map span{position:absolute;transform:translate(-50%,-50%);pointer-events:none;border-radius:50%}
+#simDot{width:11px;height:11px;background:var(--cyan);border:2px solid #0c1b1e}#logDot{width:18px;height:18px;border:3px solid var(--orange)}
+#trace{height:clamp(210px,32vw,340px);background:#121719;border-radius:8px;margin:10px 0}
+output{font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--orange);padding:0}#review:has(#timeline:not([hidden])){position:sticky;top:0;background:#191e21;z-index:1;border-radius:12px}
+#timeline{padding:12px 16px 8px}#review:has(#timeline:not([hidden])) #footage{margin:0;padding:6px 12px;border:none}
+#footage video{max-height:28vh;margin:4px auto}#footage button{padding:5px 10px}
+#runs h2{margin:0}#runs details{padding:0;border:0;margin-bottom:0}
+#runs summary{padding:8px 0}#attempts .between{border-top:1px solid var(--line);padding:8px 0}
+#attempts button{font-size:13px;padding:5px 10px}#cautions{color:#ffba89}
+#spread small{display:block;font-size:12px}#spread td{vertical-align:top}
+#spread td:first-child{max-width:13em}#spread td:not(:first-child){font-variant-numeric:tabular-nums}
+@media(max-width:480px){section,details{padding:12px}td,th{font-size:12px;padding:6px 2px}.grid{grid-template-columns:1fr 1fr}.channel{grid-template-columns:90px 1fr 90px}}
+</style>
+</head>
+<body><main>
+<header><div class="brand">re<b>wheel</b> / LAB</div><small>Local files only · Nothing is uploaded</small></header>
+<h1>Compare rides</h1>
+<p>Match the same maneuver in the simulator and on a real board. Use a visible change in speed or the first braking input as the start.</p>
+<section>
+<div class="files">
+<label><span class="sim">01 &nbsp; Simulator</span><input id="sim" type="file" accept=".json,application/json"><small>Save JSON from Measure board response in Debug.</small></label>
+<label><span class="real">02 &nbsp; Ride log</span><input id="log" type="file" accept=".csv,.tsv,.txt"><small>Use a CSV or TSV with a header row and numeric samples.</small></label>
+<label>03 &nbsp; Footage (optional)<input id="film" type="file" accept="video/*"><small>Scrub the video to the same event, then mark its start.</small></label>
+</div>
+<div id="rides" hidden><label>Recorded segment<select id="segment"></select></label><p id="setup"></p></div>
+</section>
+<details hidden id="columns" open><summary>Log channels and units</summary>
+<p>Check each mapping. Leave unused fields blank. Use independent ground speed for stopping distance and either local X and Y in metres or GPS latitude and longitude in decimal degrees for a turn. Skip coordinates you don’t need.</p>
+<div id="mapping"></div>
+<p>Pitch is measured from level. Use positive grade when the road rises toward the nose, even in reverse. For ATR and tilt remote, use the signed Refloat angles in degrees.</p>
+<label id="fixedGrade" hidden>Measured grade for this window (%)
+<input type="number" step="any" id="gradePct" placeholder="Unknown">
+<small>Optional for a constant slope. Enter 0 for level ground. Leave blank on changing terrain.</small></label>
+<div class="grid" id="motor" hidden><label>Motor pole pairs<input type="number" min="1" id="pairs"></label>
+<label>Rolling circumference (m)<input type="number" step=".001" min=".001" id="circ"></label></div>
+<p id="range"></p>
+</details>
+<section>
+<h2>Align the start</h2>
+<p>Times are seconds from the first sample of each file or recorded segment. Adjust the two starts independently. Playback stays at real speed.</p>
+<div class="grid">
+<label>Simulator start (s)<input id="s0" type="number" min="0" step=".05" value="0"></label>
+<label>Log start (s)<input id="l0" type="number" min="0" step=".05" value="0"></label>
+<label>Window (s)<input id="span" type="number" min=".4" step=".05" value="3"></label>
+<label id="videoOffset" hidden>Video start (s)<input id="v0" type="number" min="0" step=".01" value="0"></label>
+</div>
+<br><div class="between"><button id="timing">Check timing</button><button id="apply" hidden>Use suggested start</button></div>
+<p id="suggestion" role="status">Search within 3 s of the log start using changes in speed. Verify the match against the brake command or video. A delayed response can look like a clock offset.</p>
+<br><div class="between"><button id="compare" class="primary">Compare</button><button id="keep" disabled>Keep run</button><button id="save" disabled>Save results</button></div>
+<p role="alert" id="status"></p>
+</section>
+<section id="runs" hidden>
+<div class="between"><h2>Repeat runs · <span id="runCount"></span></h2><button id="saveRuns">Save set</button></div>
+<p>Keep separate attempts at the same maneuver. Runs stay here while you change windows or files. Save the set before leaving this page.</p>
+<p id="cautions"></p>
+<details open><summary>Median and range</summary>
+<p>Each row uses runs with both measurements. The last column summarizes the differences within those pairs.</p>
+<table><thead><tr><th>Measure</th><th class="sim">Sim</th><th class="real">Log</th><th>Sim − log</th></tr></thead><tbody id="spread"></tbody></table>
+</details>
+<details><summary>Review or remove runs</summary><div id="attempts"></div></details>
+</section>
+<div id="review">
+<section id="footage" hidden>
+<video id="video" controls playsinline muted></video>
+<div class="between"><button id="mark">Mark video start</button><output id="stamp"></output></div>
+</section>
+<div id="timeline" hidden>
+<div class="between"><strong><span class="sim">━ Simulator</span> &nbsp; <span class="real">┄ Ride log</span></strong><output id="clock"></output></div>
+<input type="range" aria-label="Comparison time" min="0" step="1" value="0" id="time">
+</div></div>
+<div id="results" hidden>
+<section>
+<p id="warnings"></p>
+<p id="sources"></p>
+<p id="hill" hidden></p>
+<article id="path" hidden>
+<div class="between"><b>Riding line</b><small id="scale"></small></div>
+<div id="map"><canvas id="trace" aria-label="Overlaid paths with synchronized rider positions"></canvas><span id="simDot"></span><span id="logDot"></span></div>
+<small>Start points and the first metre of travel are aligned. Both paths use the same scale. Tap a line to seek.</small>
+</article>
+<div id="plots"></div>
+</section>
+<div class="pair">
+<section><h2>Segment measurements</h2>
+<table><thead><tr><th>Measure</th><th class="sim">Sim</th><th class="real">Log</th><th>Sim − log</th></tr></thead><tbody id="metrics"></tbody></table>
+<p>For braking, start at the brake command and include 0.2 s at rest. For radius and turn rate, select one steady arc spanning at least 26°. A positive turn is counterclockwise in east and north coordinates. A dash means the measurement is unavailable.</p></section>
+<section><h2>Sample differences</h2>
+<table><thead><tr><th>Channel</th><th>Pairs</th><th>Bias</th><th>RMSE</th></tr></thead><tbody id="stats"></tbody></table>
+<p>Pairs count aligned chart points every 50 ms. Wheel minus ground uses signed speeds and needs an independent ground reference.</p>
+<p>Bias is the mean simulator value minus the measured value. Root mean square error (RMSE) gives extra weight to larger differences. Gaps over 250 ms stay blank.</p></section>
+</div></div>
+</main><script type="module" src="b/4e06b86f4b77/rideviewer.js"></script></body></html>
