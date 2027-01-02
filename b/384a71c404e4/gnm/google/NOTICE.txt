@@ -1,0 +1,3 @@
+Google GNM Body v4 and Body Explorer presets, Google LLC.
+https://github.com/google/GNM/tree/69a73d4e70c0daacdb2af9e71cc8e52260868781
+Apache 2.0. Local export with fitted identities and sparse weight storage.
